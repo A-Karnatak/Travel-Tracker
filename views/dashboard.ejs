@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>Travel Tracker - Dashboard</title>
+
+<link
+    rel="stylesheet"
+    href="/css/style.css"
+>
+
+<!-- Leaflet CSS -->
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+>
+```
+
+</head>
+
+<body>
+
+```
+<nav class="navbar">
+    <h1>🌍 Travel Tracker</h1>
+
+    <button id="logoutBtn">
+        Logout
+    </button>
+</nav>
+
+
+<main class="dashboard">
+
+    <!-- Welcome -->
+
+    <section class="welcome-section">
+
+        <h2 id="welcomeMessage">
+            Welcome!
+        </h2>
+
+        <p>
+            Keep track of the places you've explored.
+        </p>
+
+    </section>
+
+
+    <!-- Statistics -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+
+            <h3>Countries Visited</h3>
+
+            <p id="countryCount">
+                0
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>Continents Visited</h3>
+
+            <p id="continentCount">
+                0
+            </p>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>World Explored</h3>
+
+            <p id="worldPercentage">
+                0%
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- World Map -->
+
+    <section class="dashboard-section">
+
+        <h2>🗺️ My World</h2>
+
+        <div id="worldMap"></div>
+
+    </section>
+
+
+    <!-- Visited Countries -->
+
+    <section class="dashboard-section">
+
+        <h2>🌎 Visited Countries</h2>
+
+
+        <div class="country-search">
+
+            <input
+                type="text"
+                id="countrySearch"
+                placeholder="Search for a country..."
+            >
+
+            <button id="searchCountryBtn">
+                Search
+            </button>
+
+        </div>
+
+
+        <div id="searchResults"></div>
+
+
+        <div id="visitedCountries">
+
+            <p>
+                Loading...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Trips -->
+
+    <section class="dashboard-section">
+
+        <div class="section-header">
+
+            <h2>✈️ My Trips</h2>
+
+            <button id="newTripBtn">
+                + New Trip
+            </button>
+
+        </div>
+
+
+        <div id="tripsContainer">
+
+            <p>
+                Loading trips...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Trip Modal -->
+
+    <div id="tripModal" class="modal hidden">
+
+        <div class="modal-content">
+
+
+            <div class="modal-header">
+
+                <h2 id="tripModalTitle">
+                    Create New Trip
+                </h2>
+
+                <button id="closeTripModal">
+                    ✕
+                </button>
+
+            </div>
+
+
+            <form id="tripForm">
+
+
+                <input
+                    type="text"
+                    id="tripTitle"
+                    placeholder="Trip title"
+                    required
+                >
+
+
+                <textarea
+                    id="tripDescription"
+                    placeholder="Description"
+                ></textarea>
+
+
+                <label>
+                    Start Date
+                </label>
+
+
+                <input
+                    type="date"
+                    id="tripStartDate"
+                    required
+                >
+
+
+                <label>
+                    End Date
+                </label>
+
+
+                <input
+                    type="date"
+                    id="tripEndDate"
+                    required
+                >
+
+
+                <label>
+                    Countries
+                </label>
+
+
+                <input
+                    type="text"
+                    id="tripCountrySearch"
+                    placeholder="Search country..."
+                >
+
+
+                <div id="tripCountryResults"></div>
+
+
+                <div id="selectedTripCountries"></div>
+
+
+                <button type="submit">
+                    Save Trip
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</main>
+
+
+<!-- Leaflet JS -->
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+
+<!-- Our JavaScript -->
+
+<script src="/js/app.js"></script>
+```
+
+</body>
+
+</html>
